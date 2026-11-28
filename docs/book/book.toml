@@ -1,0 +1,17 @@
+[book]
+authors = ["BuLang contributors"]
+language = "en"
+multilingual = false
+src = "src"
+title = "BuLang Language Book"
+
+description = "Wren-style documentation for BuLang: short explanations, runnable examples, and clean navigation."
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+git-repository-url = "https://github.com/akadjoker/BuLangVM"
+
+[output.html.search]
+enable = true

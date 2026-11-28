@@ -1,4 +1,4 @@
-base64_encode
+base64.encode
 =============
 
 Encode a string to Base64 format.
@@ -8,7 +8,7 @@ Syntax
 
 .. code-block:: bulang
 
-   crypto.base64_encode(data)
+   base64.encode(data)
 
 Parameters
 ----------
@@ -27,11 +27,11 @@ Example
 
 .. code-block:: bulang
 
-   import crypto;
+   import base64;
    
-   var encoded = crypto.base64_encode("Hello World");
+   var encoded = base64.encode("Hello World");
    print(encoded);  // "SGVsbG8gV29ybGQ="
    
    // Encode binary-like data
-   var token = crypto.base64_encode("user:password");
+   var token = base64.encode("user:password");
    print(token);  // "dXNlcjpwYXNzd29yZA=="

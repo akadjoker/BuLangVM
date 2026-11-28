@@ -8,7 +8,7 @@ Syntax
 
 .. code-block:: bulang
 
-   crypto.uuid()
+   uuid.v4()
 
 Parameters
 ----------
@@ -26,16 +26,16 @@ Example
 
 .. code-block:: bulang
 
-   import crypto;
+   import uuid;
    
-   var id = crypto.uuid();
+   var id = uuid.v4();
    print(id);  // "550e8400-e29b-41d4-a716-446655440000"
    
    // Generate unique IDs for objects
    class Entity {
        var id;
        def init() {
-           self.id = crypto.uuid();
+           self.id = uuid.v4();
        }
    }
    

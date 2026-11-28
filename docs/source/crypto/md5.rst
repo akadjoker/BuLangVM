@@ -8,7 +8,7 @@ Syntax
 
 .. code-block:: bulang
 
-   crypto.md5(data)
+   hash.md5(data)
 
 Parameters
 ----------
@@ -27,10 +27,10 @@ Example
 
 .. code-block:: bulang
 
-   import crypto;
+   import hash;
    
-   var hash = crypto.md5("hello");
-   print(hash);  // "5d41402abc4b2a76b9719d911017c592"
+   var digest = hash.md5("hello");
+   print(digest);  // "5d41402abc4b2a76b9719d911017c592"
 
 .. warning::
 

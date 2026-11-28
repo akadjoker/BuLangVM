@@ -64,6 +64,10 @@ Data Types
        "level": 5
    };
 
+   // Sets
+   var uniqueIds = (1, 2, 3);
+   var emptySet = ();
+
 Truthy/Falsy Values
 -------------------
 
@@ -360,7 +364,6 @@ Class Declaration
 .. note::
 
    - Use ``self`` to access instance fields and methods
-   - ``this`` is an alias for ``self``
    - Field defaults must be literals (int, float, string, bool, nil)
    - Complex initialization must be done in ``init()``
 
@@ -487,13 +490,33 @@ Maps
    // Modify
    player["score"] = 1000;
    player.level = 6;
+   
+   // Dynamic key expressions
+   var key = "xp";
+   player[key] = 250;
 
    // Methods
    var hasHp = player.has("hp");
    var keys = player.keys();
    var vals = player.values();
+   var score = player.get("score", 0);
+   var entries = player.items();
    player.remove("score");
    player.clear();
+
+Sets
+----
+
+.. code-block:: bulang
+
+   var s = (1, 2, 2, 3);
+   print(len(s));       // 3
+   print(s.has(2));     // true
+
+   s.add(4);
+   s.remove(1);
+   var values = s.values();
+   s.clear();
 
 Buffers
 -------
@@ -634,9 +657,9 @@ Import
    var x = math.lerp(0, 100, 0.5);
 
    // Import multiple
-   import time, file, socket;
+   import time, file, socket, json, regex, zip;
    
-   // Import all
+   // Import all registered modules
    import *;
 
 Using (Flat Import)
@@ -658,6 +681,15 @@ Include
 
    // Inline another source file
    include "utils.bu";
+
+Require
+^^^^^^^
+
+.. code-block:: bulang
+
+   // Load plugin(s) by name
+   require "my_plugin";
+   require "glfw,rlgl";
 
 Comments
 --------
@@ -692,9 +724,10 @@ Built-in Functions
 .. code-block:: bulang
 
    print(args...)    // Print values
-   len(value)        // Length of array/string/map/buffer
+   len(value)        // Length of array/string/map/set/buffer
    free(value)       // Mark for garbage collection
    clock()           // High-resolution CPU time
+   ticks(dt)         // Advance process scheduler / VM update
    _gc()             // Force garbage collection cycle
 
 Labels and Goto

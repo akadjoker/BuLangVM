@@ -20,6 +20,10 @@ Check and retrieve map information.
      - Get array of all keys
    * - :doc:`values`
      - Get array of all values
+   * - ``get``
+     - Read key with optional default value
+   * - ``items``
+     - Get array of key/value pairs
 
 .. toctree::
    :hidden:
@@ -43,6 +47,10 @@ Add, remove, and modify map entries.
      - Remove key-value pair
    * - :doc:`clear`
      - Remove all key-value pairs
+   * - ``map[key] = value``
+     - Set value by index syntax
+   * - ``map.name = value``
+     - Set value by dot syntax for string keys
 
 .. toctree::
    :hidden:

@@ -8,7 +8,7 @@ Syntax
 
 .. code-block:: bulang
 
-   crypto.sha256(data)
+   hash.sha256(data)
 
 Parameters
 ----------
@@ -27,13 +27,13 @@ Example
 
 .. code-block:: bulang
 
-   import crypto;
+   import hash;
    
-   var hash = crypto.sha256("hello");
-   print(hash);  // "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   var digest = hash.sha256("hello");
+   print(digest);  // "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
    
    // For password hashing
-   var password_hash = crypto.sha256("mysecretpassword");
+   var password_hash = hash.sha256("mysecretpassword");
 
 .. tip::
 

@@ -18,6 +18,12 @@ Change string case.
      - Convert to uppercase
    * - :doc:`lower`
      - Convert to lowercase
+   * - ``capitalize``
+     - Uppercase first character, normalize remainder
+   * - ``title``
+     - Title-case words
+   * - ``isupper`` / ``islower``
+     - Case inspection helpers
 
 .. toctree::
    :hidden:
@@ -42,6 +48,10 @@ Find substrings and check patterns.
      - Check if string starts with prefix
    * - :doc:`endswith`
      - Check if string ends with suffix
+   * - ``count``
+     - Count non-overlapping occurrences
+   * - ``isdigit`` / ``isalpha`` / ``isalnum`` / ``isspace``
+     - Character-class inspection helpers
 
 .. toctree::
    :hidden:
@@ -87,6 +97,8 @@ Modify and transform strings.
      - Replace all occurrences of old with new
    * - :doc:`trim`
      - Remove leading and trailing whitespace
+   * - ``lstrip`` / ``rstrip``
+     - Trim only left / right whitespace
    * - :doc:`repeat`
      - Repeat string count times
    * - :doc:`split`

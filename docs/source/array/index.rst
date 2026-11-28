@@ -51,6 +51,14 @@ Add, remove, and modify array elements.
      - Fill all elements with value
    * - :doc:`reverse`
      - Reverse array in-place (chainable)
+   * - ``clear``
+     - Remove all elements
+   * - ``sort``
+     - Sort in-place
+   * - ``count``
+     - Count occurrences of a value
+   * - ``copy``
+     - Copy elements between arrays / buffers where supported
 
 .. toctree::
    :hidden:
@@ -97,6 +105,10 @@ Array manipulation and transformation.
      - Description
    * - :doc:`concat`
      - Concatenate arrays (creates new array)
+   * - ``length``
+     - Get element count
+   * - ``first`` / ``last`` / ``back``
+     - Access boundary elements
 
 .. toctree::
    :hidden:

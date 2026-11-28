@@ -19,6 +19,36 @@ Functions for printing and displaying data.
      - Print formatted string without newline
    * - :doc:`format`
      - Format string with ``{}`` placeholders
+   * - ``input``
+     - Read a line from standard input
+
+Conversion and Inspection
+-------------------------
+
+.. list-table::
+   :widths: 20 80
+   :header-rows: 1
+
+   * - Function
+     - Description
+   * - ``str``
+     - Convert value to string
+   * - ``int``
+     - Convert value to integer
+   * - ``real``
+     - Convert value to floating-point
+   * - ``char``
+     - Convert codepoint to UTF-8 character
+   * - ``classname``
+     - Get class / struct runtime name
+   * - ``typeid``
+     - Get encoded runtime type id
+   * - ``typeof``
+     - Get runtime type name as string
+   * - ``range``
+     - Build numeric ranges
+   * - ``len``
+     - Get length of string / array / map / set / buffer
 
 .. toctree::
    :hidden:
@@ -60,6 +90,8 @@ Low-level system operations.
      - Description
    * - :doc:`_gc`
      - Manually trigger garbage collection cycle
+   * - ``ticks``
+     - Advance process scheduler / VM update
 
 .. toctree::
    :hidden:

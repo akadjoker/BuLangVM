@@ -1,345 +1,224 @@
-# 🚀 BuLang
+# BuLangVM
 
-**A high-performance stack-based scripting language designed for game engines and concurrent systems.**
+A stack-based scripting language and VM focused on performance, predictable runtime behavior, and practical tooling for game and simulation workloads.
 
 [![Website](https://img.shields.io/badge/Website-bulang.netlify.app-00D9FF?style=for-the-badge)](https://bulang.netlify.app/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Playground](https://img.shields.io/badge/Try-Playground-FF006E?style=for-the-badge)](https://bulang.netlify.app/playground.html)
 
----
+Try online: [Playground](https://bulang.netlify.app/playground.html) | [Demos](https://bulang.netlify.app/demos.html) | [Docs](https://bulang.netlify.app/docs.html)
 
-## 🎯 Overview
+## Current Language Status
 
-BuLang is a modern scripting language that combines simplicity with exceptional performance. Built from the ground up for game development, BuLang excels at handling massive concurrency while maintaining clean, readable syntax. Write game logic fast, execute faster.
+This README reflects the current language/runtime in this repository branch.
 
-🌐 **[Try BuLang Online](https://bulang.netlify.app/)** | 🎮 **[Play Demos](https://bulang.netlify.app/demos.html)** | 📚 **[Documentation](https://bulang.netlify.app/docs.html)**
+- Concurrency model is process-based: `process`, `frame`, `ticks`, `proc`, `get_id`, `type`.
+- There is no public `fiber` keyword in the current syntax.
+- `switch/case` has no fallthrough by default.
+- Multi-return is supported: `return (a, b)` and `var (x, y) = fn();`.
+- Sets are supported with literal syntax `()` and `(1, 2, 3)`.
+- Maps support dynamic keys with `[expr]: value` in map literals.
+- Classes support operator overloading by declaring operator-named methods.
+- Exceptions are supported: `try/catch/finally` and `throw`.
+- Modules support `import`, `using`, and plugin loading via `require`.
 
----
+## Quick Start
 
+### Run the bundled binary
 
----
+```bash
+./bin/bulang --version
+./bin/bulang scripts/main.bu
+./bin/bulang -e "print(1 + 2);"
+```
 
-## ⚡ Key Features
+### Build from source (CMake)
 
-### 🔥 High Performance VM
-- Stack‑based bytecode virtual machine
-- Optimized instruction dispatch
-- Minimal allocations at runtime
-- Predictable execution cost
+```bash
+cmake -S . -B build
+cmake --build build -j
+```
 
-### 🧠 Designed for Game Development
-- Native **Raylib** integration
-- Frame‑based execution (`frame` keyword)
-- Cooperative multitasking with **processes** and **fibers**
-- Perfect for update loops, AI, animations, and gameplay logic
+Expected executable output path:
 
-### 🧵 Fibers & Processes
-- Run **tens of thousands** of concurrent tasks
-- No OS threads, no locks, no context‑switch overhead
-- Deterministic scheduling
+```bash
+./bin/bulang
+```
+
+If CMake reports a missing `libbu/embed_stdlib.cmake`, restore that helper file before building.
+
+## Syntax Snapshot
+
+### Multi-return
 
 ```bulang
-process enemy() {
-    while (true) {
-        move();
-        frame;
+def dims() {
+    return (1920, 1080);
+}
+
+var (w, h) = dims();
+print(w, h);
+```
+
+### Sets
+
+```bulang
+var s = (1, 2, 3);
+s.add(4);
+print(s.has(2));    // true
+print(len(s));      // 4
+```
+
+Notes:
+- `()` is an empty set.
+- `(expr)` is grouping.
+- `(a, b, c)` is a set literal.
+
+### Map literal with dynamic keys
+
+```bulang
+var key = "score";
+var m = {[key]: 100, ["name"]: "player1"};
+print(m["score"]);  // 100
+```
+
+### Operator overloading
+
+```bulang
+class Vec2 {
+    var x;
+    var y;
+
+    def init(x, y) {
+        self.x = x;
+        self.y = y;
+    }
+
+    def +(other) {
+        return Vec2(self.x + other.x, self.y + other.y);
     }
 }
+
+var r = Vec2(1, 2) + Vec2(3, 4);
+print(r.x, r.y);    // 4 6
 ```
 
-### 🧱 Object‑Oriented Programming
-- Classes with inheritance
-- Structs for lightweight data
-- Method chaining support
+Supported overloadable operators:
+
+`+ - * / % == != < > <= >=`
+
+### Processes and frame scheduling
 
 ```bulang
-class Player {
-    def init(name, hp) {
-        self.name = name;
-        self.hp = hp;
+process Worker() {
+    loop {
+        // work
+        frame;      // same as frame(100);
     }
 }
+
+Worker();
+ticks(1);
 ```
 
-### 📦 Arrays, Maps & Built‑in Types
-- Dynamic arrays and hash maps
-- Python‑style indexing (including negative indexes)
-- Rich built‑in methods (`push`, `pop`, `len`, `keys`, etc.)
+## Built-in Modules
 
-### 🔄 Control Flow Power
-- `if / elif / else`
-- `for`, `while`, `do‑while`
-- `switch` (no fallthrough)
-- `break` / `continue`
-- Low‑level `goto` and `gosub` for state machines
+Current module names registered by runtime:
 
-### 🔀 Multi-Value Returns (New)
-- Functions can return **multiple values** simultaneously
-- Unpack into multiple variables with `var (a, b, c) = func()`
-- Native functions support multi-return natively
-- No tuple overhead, pure stack efficiency
+| Module |
+|--------|
+| `math` |
+| `time` |
+| `file` |
+| `fs` |
+| `path` |
+| `os` |
+| `socket` |
+| `json` |
+| `regex` |
+| `zip` |
+| `nn` |
+| `base64` |
+| `hex` |
+| `hash` |
+| `uuid` |
+
+The `nn` module is available for neural-network workloads (`import nn;`).
+
+Example:
 
 ```bulang
-# Function returning 3 values
-def get_position() {
-    return (100, 200, 5);
-}
+import math;
+using math;
 
-# Unpack into variables
-var (x, y, z) = get_position();
-
-print(x, y, z);  # 100 200 5
+print(irand(1, 10));
+print(math.round(3.14159, 2));
 ```
 
----
+## Demos
 
-## 🧹 Optional Garbage Collector (New)
+The repository includes these demo scripts:
 
-BuLang now includes a **simple mark‑and‑sweep garbage collector**, designed specifically for real‑time applications:
+- `demos/data_pipeline.bu`
+- `demos/hex_viewer.bu`
+- `demos/http_client.bu`
+- `demos/password_gen.bu`
+- `demos/text_analyzer.bu`
+- `demos/todo.bu`
 
-- ✔ Can be **enabled or disabled**
-- ✔ Can be **triggered manually**
-- ✔ Avoids unexpected frame spikes
-- ✔ Perfect for games and simulations
+Run with:
 
-This allows developers to **control exactly when memory cleanup happens**, preventing stutters during gameplay.
-
----
-
-## 🧩 Native Module System
-
-BuLang features a **zero‑overhead native module system**:
-
-- Compile‑time resolution of native calls
-- No string lookups at runtime
-- Tree‑shaking: only used functions are registered
-- Supports `import` (namespaced) and `using` (flat)
-
-```bulang
-import raylib;
-using raylib;
-
-InitWindow(800, 600, "BuLang Game");
+```bash
+./bin/bulang demos/text_analyzer.bu
 ```
 
-#### Built-in Modules
-
-| Module | Description |
-|--------|-------------|
-| `math` | Mathematical functions |
-| `time` | Time and date operations |
-| `file` | File read/write |
-| `fs` | Filesystem operations |
-| `path` | Path manipulation |
-| `os` | System operations |
-| `socket` | TCP/UDP networking |
-| `json` | JSON parsing/encoding |
-| `regex` | Regular expressions |
-| `zip` | ZIP archive handling |
-| `crypto` | Base64, Hex, Hashing, UUID |
-| `nn` | Neural networks (MiniDNN) |
-
-
-### 📚 Easy to Learn
-Clean syntax, comprehensive documentation, interactive playground, and working game examples to learn from.
-
----
-
-## 🎮 Live Demos
-
-Try these fully playable games built with BuLang directly in your browser:
+## Live Demos (GIFs)
 
 | Demo | Demo | Demo |
 |------|------|------|
 | ![Boids](gifs/boids.gif) | ![Cast Light](gifs/castlight.gif) | ![Doom](gifs/doom.gif) |
 | ![Mandelbrot](gifs/mandelbrot.gif) | ![Matrix](gifs/matrix.gif) | ![Particles](gifs/particles.gif) |
 | ![Pendulum](gifs/pendum.gif) | ![Physics](gifs/physcs.gif) | ![Galax](gifs/galax.gif) |
-| ![Plasma](gifs/plasma.gif) | ![Starfield](gifs/starfiled.gif) |  ![Plataform](gifs/plataform.gif) |
+| ![Plasma](gifs/plasma.gif) | ![Starfield](gifs/starfiled.gif) | ![Plataform](gifs/plataform.gif) |
 
- ![Plataform](gifs/pinabll.gif)
----
+![Pinball](gifs/pinabll.gif)
 
-## 🚀 Quick Start
- 
-### Installation
+## Tests
+
+Run a single script test:
 
 ```bash
-# Clone the repository
-git clone https://github.com/akadjoker/BuLangVM.git
-cd bulang
-
-# Build (instructions may vary - check repository for details)
-make
+./bin/bulang scripts/tests/test_new_features.bu
 ```
 
-### Hello World
+Run all script tests:
 
-```bulang
-# Define a function
-def greet(name) {
-    print("Hello, " + name + "!")
-}
-
-# Call it
-greet("World")
+```bash
+./scripts/run_tests.sh
 ```
 
-### Try Online
+## Documentation
 
-The fastest way to get started is our **[online playground](https://bulang.netlify.app/playground.html)** - no installation required!
+- `docs/html/` static HTML docs (entry: `docs/html/index.html`)
+- `docs/html/reference/` full generated API docs (`./scripts/docs/build_full_html_docs.sh`)
+- `docs/book/` Wren-style docs scaffold (`docs/book/src` chapters + `SUMMARY.md`)
+- [BULANG_SYNTAX_REFERENCE.md](BULANG_SYNTAX_REFERENCE.md) (most complete language reference)
+- [API.md](API.md)
+- [BUILTIN_METHODS.md](BUILTIN_METHODS.md)
+- Built-in modules docs in `docs/builtins/`
 
----
+## Notes
 
-## 📊 Performance Stats
+- If you are updating docs, use parser/runtime sources in `libbu/src/` as source of truth.
+- Tests in `scripts/tests/` are a practical reference for currently supported syntax/features.
 
-| Metric | Value |
-|--------|-------|
-| **Concurrent Processes** | 50,000+ |
-| **Frame Time** | 0.2ms |
-| **Runtime Size** | 200KB |
-| **Bytecode Opcodes** | 80+ |
-| **License** | MIT |
+## Why BuLangVM
 
+- Fast stack-based VM suitable for real-time scripting.
+- Process-based concurrency for game/simulation loops.
+- Practical module set (`math`, `regex`, `socket`, `json`, `nn`, and more).
+- Script syntax that stays close to day-to-day gameplay and tooling tasks.
 
+## License
 
----
-
-## ✨ Why BuLang?
-
-BuLang was built with a very clear goal:
-
-> *Provide scripting performance close to native code, without sacrificing simplicity or flexibility.*
-
-It is especially suited for:
-- 🎮 Game logic and gameplay scripting
-- 🤖 AI behaviors and state machines
-- 🔁 Massive concurrent logic (fibers / processes)
-- ⚡ Performance‑critical runtime scripting
-
----
-
-## 🎯 Use Cases
-
-### Game Development
-- **AI Behaviors**: Implement complex NPC logic and decision trees
-- **Game Rules**: Script game mechanics and event systems
-- **Entity Systems**: Manage thousands of concurrent entities efficiently
-
-### Simulation
-- **Multi-Agent Systems**: Run large-scale simulations with ease
-- **Procedural Generation**: Create dynamic content on the fly
-- **Physics Systems**: Script physics interactions and behaviors
-
-### Rapid Prototyping
-- **Quick Iteration**: Test gameplay ideas without recompiling
-- **Live Reloading**: Modify scripts during runtime
-- **Easy Debugging**: Clear error messages and stack traces
-
----
-
-## 📖 Documentation
-
-Comprehensive documentation is available at [bulang.netlify.app](https://bulang.netlify.app/), including:
-
-- **Language Reference**: Complete syntax and semantics guide
-- **API Documentation**: Built-in functions and libraries
-- **Tutorials**: Step-by-step learning paths
-- **Examples**: Real-world code samples
-- **Performance Tips**: Optimization best practices
-- **[API Reference](API.md)** - Complete built-in functions and modules
-- **[Built-in Methods](BUILTIN_METHODS.md)** - String, Array, Map, Buffer methods
-
----
-
-## 🛠️ Built With
-
-- **Raylib Integration**: 2D/3D game development
-- **Canvas 2D Support**: Web-based graphics
-- **Custom Engine Support**: Easy to integrate with your own engine
-
-
-## 🛠 Status
-
-BuLang is under **active development**.
-
-Current focus:
-- VM optimizations
-- Garbage collector tuning
-- More native modules
-- Tooling & debugging support
-
----
-
-## 🎯 Vision
-
-BuLang aims to become:
-
-> **A serious scripting language for real‑time systems and games**,
-> combining the **performance of low‑level languages** with the **flexibility of scripting**.
-
-
----
-
-## 🗺️ Roadmap
-
-Check out our [roadmap](https://bulang.netlify.app/roadmap.html) to see what's coming next!
-
----
-
-## 🤝 Contributing
-
-BuLang is actively developed and welcomes contributions! Whether you're:
-- 🐛 Fixing bugs
-- ✨ Adding features
-- 📝 Improving documentation
-- 🎮 Creating demos
-
-Your help is appreciated! Please check our contributing guidelines (if available) and feel free to open issues or pull requests.
-
----
-
-
-## 📜 License
-
-BuLang is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🌟 Why Choose BuLang?
-
-### For Game Developers
-- **Performance First**: Optimized for real-time game scenarios
-- **Massive Concurrency**: Handle thousands of entities without breaking a sweat
-- **Simple Integration**: Drop into existing projects with minimal friction
-
-### For Beginners
-- **Clean Syntax**: Easy to read and write
-- **Interactive Learning**: Try code in the browser playground
-- **Working Examples**: Learn from complete, playable games
-
-### For Advanced Users
-- **Low-Level Control**: Direct access to performance-critical operations
-- **Predictable Performance**: No garbage collection pauses
-- **Extensible**: Easy to add custom functions and libraries
-
----
-
-## 📞 Community & Support
-
-- **Website**: [bulang.netlify.app](https://bulang.netlify.app/)
-- **GitHub**: [github.com/akadjoker/bulang](https://github.com/akadjoker/BuLangVM)
-
----
-
-## 🙏 Acknowledgments
-
-Made with ❤️ for game developers.
-
----
-
-<p align="center">
-  <strong>Ready to build your game?</strong><br>
-  <a href="https://bulang.netlify.app/playground.html">Try the Playground</a> • 
-  <a href="https://bulang.netlify.app/docs.html">Read the Docs</a> • 
-  <a href="https://bulang.netlify.app/demos.html">Play Demos</a>
-</p>
+BuLangVM is licensed under the MIT License. See [LICENSE](LICENSE).

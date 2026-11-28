@@ -9,6 +9,13 @@ High-performance scripting language for game development.
    :caption: General
 
    syntax
+   runtime/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Collections
+
+   set/index
 
 .. toctree::
    :maxdepth: 1
@@ -88,6 +95,24 @@ High-performance scripting language for game development.
    :caption: 🔐 Crypto 
 
    crypto/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: 🧾 JSON
+
+   json/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: 🔎 Regex
+
+   regex/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: 🗜️ Zip
+
+   zip/index
 
 .. toctree::
    :maxdepth: 1

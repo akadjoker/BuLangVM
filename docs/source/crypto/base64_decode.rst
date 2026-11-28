@@ -1,4 +1,4 @@
-base64_decode
+base64.decode
 =============
 
 Decode a Base64 encoded string.
@@ -8,7 +8,7 @@ Syntax
 
 .. code-block:: bulang
 
-   crypto.base64_decode(encoded)
+   base64.decode(encoded)
 
 Parameters
 ----------
@@ -27,7 +27,7 @@ Example
 
 .. code-block:: bulang
 
-   import crypto;
+   import base64;
    
-   var decoded = crypto.base64_decode("SGVsbG8gV29ybGQ=");
+   var decoded = base64.decode("SGVsbG8gV29ybGQ=");
    print(decoded);  // "Hello World"
